@@ -156,78 +156,38 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 // ==========================================
-// Zufälliges Überraschungsbild
+// ÜBERRASCHUNGSBILD
 // ==========================================
 
 const surpriseImage =
     document.getElementById("surprise-image");
 
 
-// Zufällige Zeit zwischen 10 und 20 Sekunden
+// Bild direkt an den Body hängen
+
+document.body.appendChild(surpriseImage);
+
+
+// Zufällige Zeit zwischen 5 und 10 Sekunden
 
 const randomDelay =
-    Math.floor(Math.random() * 11) + 10;
+    Math.floor(Math.random() * 6) + 5;
 
 
-// Warten
+// Nach der zufälligen Zeit starten
 
 setTimeout(() => {
 
-    // Bild anzeigen, damit der Browser
-    // seine tatsächliche Größe berechnen kann
+    // Animation zurücksetzen
+
+    surpriseImage.classList.remove("show");
+
+    void surpriseImage.offsetWidth;
+
+
+    // Bild anzeigen
 
     surpriseImage.style.display = "block";
-
-
-    // Tatsächliche Größe des Bildes
-
-    const imageWidth =
-        surpriseImage.offsetWidth;
-
-    const imageHeight =
-        surpriseImage.offsetHeight;
-
-
-    // Abstand vom Bildschirmrand
-
-    const margin = 20;
-
-
-    // Maximal mögliche Position
-
-    const maxX =
-        window.innerWidth -
-        imageWidth -
-        margin;
-
-    const maxY =
-        window.innerHeight -
-        imageHeight -
-        margin;
-
-
-    // Zufällige Position
-
-    const randomX =
-        Math.floor(
-            Math.random() *
-            (maxX - margin)
-        ) + margin;
-
-    const randomY =
-        Math.floor(
-            Math.random() *
-            (maxY - margin)
-        ) + margin;
-
-
-    // Position setzen
-
-    surpriseImage.style.left =
-        randomX + "px";
-
-    surpriseImage.style.top =
-        randomY + "px";
 
 
     // Animation starten
@@ -235,7 +195,7 @@ setTimeout(() => {
     surpriseImage.classList.add("show");
 
 
-    // Nach genau 1 Sekunde verschwinden
+    // Nach 1 Sekunde wieder verschwinden
 
     setTimeout(() => {
 
@@ -244,6 +204,5 @@ setTimeout(() => {
         surpriseImage.classList.remove("show");
 
     }, 1000);
-
 
 }, randomDelay * 1000);

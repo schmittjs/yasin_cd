@@ -67,7 +67,147 @@ h1 {
 }
 
 
-/* Anpassung für kleinere Bildschirme */
+/* ==========================================
+   Überraschungsbild
+   ========================================== */
+
+#surprise-image {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    width: 0;
+    height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    display: none;
+
+    z-index: 99999;
+
+    pointer-events: none;
+}
+
+
+/* Das eigentliche Bild */
+
+#surprise-image img {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 200px;
+    height: auto;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0.5)
+        rotate(0deg);
+}
+
+
+/* ==========================================
+   Animation
+   ========================================== */
+
+#surprise-image.show img {
+    animation: nightmare 1s ease-in-out forwards;
+}
+
+
+@keyframes nightmare {
+
+    0% {
+        transform:
+            translate(-50%, -50%)
+            scale(3.9)
+            rotate(0deg);
+    }
+
+    10% {
+        transform:
+            translate(-50%, -50%)
+            scale(3.95)
+            rotate(-10deg);
+    }
+
+    20% {
+        transform:
+            translate(-50%, -50%)
+            scale(4.0)
+            rotate(8deg);
+    }
+
+    30% {
+        transform:
+            translate(-50%, -50%)
+            scale(4.05)
+            rotate(-8deg);
+    }
+
+    40% {
+        transform:
+            translate(-50%, -50%)
+            scale(4.1)
+            rotate(10deg);
+    }
+
+    50% {
+        transform:
+            translate(-50%, -50%)
+            scale(4.15)
+            rotate(-10deg);
+    }
+
+    60% {
+        transform:
+            translate(-50%, -50%)
+            scale(4.2)
+            rotate(8deg);
+    }
+
+    70% {
+        transform:
+            translate(-50%, -50%)
+            scale(4.2)
+            rotate(-8deg);
+    }
+
+    80% {
+        transform:
+            translate(-50%, -50%)
+            scale(4.15)
+            rotate(10deg);
+    }
+
+    90% {
+        transform:
+            translate(-50%, -50%)
+            scale(4.1)
+            rotate(-10deg);
+    }
+
+    100% {
+        transform:
+            translate(-50%, -50%)
+            scale(4.05)
+            rotate(0deg);
+    }
+}
+
+
+/* ==========================================
+   Anpassung für kleinere Bildschirme
+   ========================================== */
 
 @media (max-width: 600px) {
 
@@ -91,86 +231,4 @@ h1 {
     .time-box p {
         font-size: 16px;
     }
-    /* Überraschungsbild */
-
-   /* ==========================================
-   Überraschungsbild
-   ========================================== */
-
-#surprise-image {
-    position: fixed;
-
-    display: none;
-
-    z-index: 99999;
-
-    pointer-events: none;
-}
-
-#surprise-image img {
-    display: block;
-
-    width: auto;
-    height: auto;
-
-    max-width: 40vw;
-    max-height: 40vh;
-}
-
-
-/* ==========================================
-   Animation
-   ========================================== */
-
-#surprise-image.show img {
-    animation: nightmare 1s ease-in-out;
-}
-
-
-@keyframes nightmare {
-
-    0% {
-        transform: scale(0.5) rotate(0deg);
-    }
-
-    10% {
-        transform: scale(0.7) rotate(-4deg);
-    }
-
-    20% {
-        transform: scale(0.9) rotate(4deg);
-    }
-
-    30% {
-        transform: scale(1.0) rotate(-4deg);
-    }
-
-    40% {
-        transform: scale(1.1) rotate(4deg);
-    }
-
-    50% {
-        transform: scale(1.15) rotate(-3deg);
-    }
-
-    60% {
-        transform: scale(1.15) rotate(3deg);
-    }
-
-    70% {
-        transform: scale(1.15) rotate(-3deg);
-    }
-
-    80% {
-        transform: scale(1.15) rotate(3deg);
-    }
-
-    90% {
-        transform: scale(1.15) rotate(-2deg);
-    }
-
-    100% {
-        transform: scale(1.15) rotate(0deg);
-    }
-}
 }
