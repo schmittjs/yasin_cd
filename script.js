@@ -169,11 +169,18 @@ const randomDelay =
     Math.floor(Math.random() * 11) + 10;
 
 
-// Nach der zufälligen Zeit Bild anzeigen
+// Warten
 
 setTimeout(() => {
 
-    // Größe des Bildes bestimmen
+    // Bild anzeigen, damit der Browser
+    // seine tatsächliche Größe berechnen kann
+
+    surpriseImage.style.display = "block";
+
+
+    // Tatsächliche Größe des Bildes
+
     const imageWidth =
         surpriseImage.offsetWidth;
 
@@ -181,21 +188,37 @@ setTimeout(() => {
         surpriseImage.offsetHeight;
 
 
-    // Sicherheitsabstand zum Bildschirmrand
+    // Abstand vom Bildschirmrand
+
     const margin = 20;
 
 
-    // Zufällige Position berechnen
+    // Maximal mögliche Position
+
+    const maxX =
+        window.innerWidth -
+        imageWidth -
+        margin;
+
+    const maxY =
+        window.innerHeight -
+        imageHeight -
+        margin;
+
+
+    // Zufällige Position
 
     const randomX =
-        Math.random() *
-        (window.innerWidth - imageWidth - margin * 2)
-        + margin;
+        Math.floor(
+            Math.random() *
+            (maxX - margin)
+        ) + margin;
 
     const randomY =
-        Math.random() *
-        (window.innerHeight - imageHeight - margin * 2)
-        + margin;
+        Math.floor(
+            Math.random() *
+            (maxY - margin)
+        ) + margin;
 
 
     // Position setzen
@@ -207,17 +230,12 @@ setTimeout(() => {
         randomY + "px";
 
 
-    // Bild sichtbar machen
-
-    surpriseImage.style.display = "block";
-
-
     // Animation starten
 
     surpriseImage.classList.add("show");
 
 
-    // Nach 1 Sekunde wieder ausblenden
+    // Nach genau 1 Sekunde verschwinden
 
     setTimeout(() => {
 
@@ -226,5 +244,6 @@ setTimeout(() => {
         surpriseImage.classList.remove("show");
 
     }, 1000);
+
 
 }, randomDelay * 1000);

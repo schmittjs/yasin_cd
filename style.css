@@ -93,79 +93,84 @@ h1 {
     }
     /* Überraschungsbild */
 
-    /* ==========================================
+   /* ==========================================
    Überraschungsbild
    ========================================== */
 
-    #surprise-image {
-        display: none;
+#surprise-image {
+    position: fixed;
 
-        position: fixed;
+    display: none;
 
-        z-index: 9999;
+    z-index: 99999;
+
+    pointer-events: none;
+}
+
+#surprise-image img {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 40vw;
+    max-height: 40vh;
+}
+
+
+/* ==========================================
+   Animation
+   ========================================== */
+
+#surprise-image.show img {
+    animation: nightmare 1s ease-in-out;
+}
+
+
+@keyframes nightmare {
+
+    0% {
+        transform: scale(0.5) rotate(0deg);
     }
 
-    #surprise-image img {
-        max-width: 40vw;
-        max-height: 40vh;
-
-        display: block;
+    10% {
+        transform: scale(0.7) rotate(-4deg);
     }
 
-
-    /* Animation des Bildes */
-
-    #surprise-image.show img {
-        animation: nightmare 1s ease-in-out;
+    20% {
+        transform: scale(0.9) rotate(4deg);
     }
 
-
-    /* Größer werden + Zittern */
-
-    @keyframes nightmare {
-
-        0% {
-            transform: scale(0.5) rotate(0deg);
-        }
-
-        10% {
-            transform: scale(0.7) rotate(-4deg);
-        }
-
-        20% {
-            transform: scale(0.9) rotate(4deg);
-        }
-
-        30% {
-            transform: scale(1.0) rotate(-4deg);
-        }
-
-        40% {
-            transform: scale(1.1) rotate(4deg);
-        }
-
-        50% {
-            transform: scale(1.15) rotate(-3deg);
-        }
-
-        60% {
-            transform: scale(1.15) rotate(3deg);
-        }
-
-        70% {
-            transform: scale(1.15) rotate(-3deg);
-        }
-
-        80% {
-            transform: scale(1.1) rotate(3deg);
-        }
-
-        90% {
-            transform: scale(1.05) rotate(-2deg);
-        }
-
-        100% {
-            transform: scale(1) rotate(0deg);
-        }
+    30% {
+        transform: scale(1.0) rotate(-4deg);
     }
+
+    40% {
+        transform: scale(1.1) rotate(4deg);
+    }
+
+    50% {
+        transform: scale(1.15) rotate(-3deg);
+    }
+
+    60% {
+        transform: scale(1.15) rotate(3deg);
+    }
+
+    70% {
+        transform: scale(1.15) rotate(-3deg);
+    }
+
+    80% {
+        transform: scale(1.15) rotate(3deg);
+    }
+
+    90% {
+        transform: scale(1.15) rotate(-2deg);
+    }
+
+    100% {
+        transform: scale(1.15) rotate(0deg);
+    }
+}
 }
