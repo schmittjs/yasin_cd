@@ -154,3 +154,77 @@ updateCountdown();
 // Jede Sekunde aktualisieren
 
 setInterval(updateCountdown, 1000);
+
+// ==========================================
+// Zufälliges Überraschungsbild
+// ==========================================
+
+const surpriseImage =
+    document.getElementById("surprise-image");
+
+
+// Zufällige Zeit zwischen 10 und 20 Sekunden
+
+const randomDelay =
+    Math.floor(Math.random() * 11) + 10;
+
+
+// Nach der zufälligen Zeit Bild anzeigen
+
+setTimeout(() => {
+
+    // Größe des Bildes bestimmen
+    const imageWidth =
+        surpriseImage.offsetWidth;
+
+    const imageHeight =
+        surpriseImage.offsetHeight;
+
+
+    // Sicherheitsabstand zum Bildschirmrand
+    const margin = 20;
+
+
+    // Zufällige Position berechnen
+
+    const randomX =
+        Math.random() *
+        (window.innerWidth - imageWidth - margin * 2)
+        + margin;
+
+    const randomY =
+        Math.random() *
+        (window.innerHeight - imageHeight - margin * 2)
+        + margin;
+
+
+    // Position setzen
+
+    surpriseImage.style.left =
+        randomX + "px";
+
+    surpriseImage.style.top =
+        randomY + "px";
+
+
+    // Bild sichtbar machen
+
+    surpriseImage.style.display = "block";
+
+
+    // Animation starten
+
+    surpriseImage.classList.add("show");
+
+
+    // Nach 1 Sekunde wieder ausblenden
+
+    setTimeout(() => {
+
+        surpriseImage.style.display = "none";
+
+        surpriseImage.classList.remove("show");
+
+    }, 1000);
+
+}, randomDelay * 1000);

@@ -91,4 +91,81 @@ h1 {
     .time-box p {
         font-size: 16px;
     }
+    /* Überraschungsbild */
+
+    /* ==========================================
+   Überraschungsbild
+   ========================================== */
+
+    #surprise-image {
+        display: none;
+
+        position: fixed;
+
+        z-index: 9999;
+    }
+
+    #surprise-image img {
+        max-width: 40vw;
+        max-height: 40vh;
+
+        display: block;
+    }
+
+
+    /* Animation des Bildes */
+
+    #surprise-image.show img {
+        animation: nightmare 1s ease-in-out;
+    }
+
+
+    /* Größer werden + Zittern */
+
+    @keyframes nightmare {
+
+        0% {
+            transform: scale(0.5) rotate(0deg);
+        }
+
+        10% {
+            transform: scale(0.7) rotate(-4deg);
+        }
+
+        20% {
+            transform: scale(0.9) rotate(4deg);
+        }
+
+        30% {
+            transform: scale(1.0) rotate(-4deg);
+        }
+
+        40% {
+            transform: scale(1.1) rotate(4deg);
+        }
+
+        50% {
+            transform: scale(1.15) rotate(-3deg);
+        }
+
+        60% {
+            transform: scale(1.15) rotate(3deg);
+        }
+
+        70% {
+            transform: scale(1.15) rotate(-3deg);
+        }
+
+        80% {
+            transform: scale(1.1) rotate(3deg);
+        }
+
+        90% {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        100% {
+            transform: scale(1) rotate(0deg);
+        }
+    }
 }
