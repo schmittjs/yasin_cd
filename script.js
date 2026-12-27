@@ -1,23 +1,63 @@
+
 // ==========================================
-// Einstellungen
+// EINSTELLUNGEN
 // ==========================================
 
-// Start des Countdowns:
-// 01.01.2027 um 00:00 Uhr deutscher Zeit
+const CONFIG = {
+
+    // Überraschungsbild
+    surpriseDelayMs: 4000,
+    surpriseDurationMs: 1000,
+
+    // Hier alle zusätzlichen Bilder eintragen
+    // Das Überraschungsbild NICHT hier eintragen!
+    images: [
+        "images/bild1.png",
+        "images/bild2.png",
+        "images/bild3.png",
+        "images/bild4.png"
+    ],
+
+    // Anzeigedauer
+    fadeInMs: 1000,
+    visibleMs: 3000,
+    fadeOutMs: 1000,
+
+    // Abstand zwischen neuen Bildern
+    spawnIntervalMs: 1500,
+
+    // Maximale Anzahl gleichzeitig aktiver Bilder
+    maxImages: 4,
+
+    // Maximale Drehung in Grad
+    maxRotation: 35,
+
+    // Maximale Bildgröße
+    maxImageWidth: 180,
+
+    // Mindestabstand zum Bildschirmrand
+    screenMargin: 20,
+
+    // Sicherheitsabstand zum Countdown
+    countdownMargin: 20
+};
+
+
+// ==========================================
+// COUNTDOWN-EINSTELLUNGEN
+// ==========================================
+
 const startDate = new Date(
     "2026-08-23T00:00:00+02:00"
-    //"2027-01-01T00:00:00+01:00"
 );
 
-// Ende des Countdowns:
-// 21.01.2027 um 00:01 Uhr deutscher Zeit
 const endDate = new Date(
     "2027-01-21T00:01:00+01:00"
 );
 
 
 // ==========================================
-// HTML-Elemente
+// HTML-ELEMENTE
 // ==========================================
 
 const beforeStart =
@@ -41,94 +81,65 @@ const minutesElement =
 const secondsElement =
     document.getElementById("seconds");
 
+const surpriseImage =
+    document.getElementById("surprise-image");
+
+const backgroundImages =
+    document.getElementById("background-images");
+
+backgroundImages.style.setProperty(
+"--max-image-width",
+`${CONFIG.maxImageWidth}px`
+);
 
 // ==========================================
-// Countdown aktualisieren
+// COUNTDOWN AKTUALISIEREN
 // ==========================================
 
 function updateCountdown() {
 
     const now = new Date();
 
-
-    // ------------------------------------------
-    // Noch nicht gestartet
-    // ------------------------------------------
-
     if (now < startDate) {
 
         beforeStart.style.display = "block";
-
         countdownContainer.style.display = "none";
-
         afterEnd.style.display = "none";
 
         return;
     }
 
-
-    // ------------------------------------------
-    // Countdown beendet
-    // ------------------------------------------
-
     if (now >= endDate) {
 
         beforeStart.style.display = "none";
-
         countdownContainer.style.display = "none";
-
         afterEnd.style.display = "block";
 
         return;
     }
 
-
-    // ------------------------------------------
-    // Countdown läuft
-    // ------------------------------------------
-
     beforeStart.style.display = "none";
-
     countdownContainer.style.display = "block";
-
     afterEnd.style.display = "none";
-
-
-    // Verbleibende Zeit berechnen
 
     const difference =
         endDate.getTime() - now.getTime();
-
-
-    // Tage
 
     const days = Math.floor(
         difference / (1000 * 60 * 60 * 24)
     );
 
-
-    // Stunden
-
     const hours = Math.floor(
         (difference / (1000 * 60 * 60)) % 24
     );
-
-
-    // Minuten
 
     const minutes = Math.floor(
         (difference / (1000 * 60)) % 60
     );
 
-
-    // Sekunden
-
     const seconds = Math.floor(
         (difference / 1000) % 60
     );
-
-
-    // Werte auf der Webseite anzeigen
 
     daysElement.textContent =
         String(days).padStart(2, "0");
@@ -145,57 +156,347 @@ function updateCountdown() {
 
 
 // ==========================================
-// Countdown starten
+// HILFSFUNKTIONEN
 // ==========================================
 
-updateCountdown();
+function sleep(ms) {
+
+    return new Promise(resolve =>
+        setTimeout(resolve, ms)
+    );
+}
+
+function randomBetween(min, max) {
+
+    return Math.random() * (max - min) + min;
+}
 
 
-// Jede Sekunde aktualisieren
+// ==========================================
+// ZUFÄLLIGE BILDREIHENFOLGE
+// ==========================================
 
-setInterval(updateCountdown, 1000);
+let imageBag = [];
+
+let lastImage = null;
+
+
+function getNextImage() {
+
+    // Wenn alle Bilder verwendet wurden:
+    // Neue zufällige Reihenfolge erstellen
+
+    if (imageBag.length === 0) {
+
+        imageBag = [...CONFIG.images];
+
+        // Fisher-Yates Shuffle
+
+        for (let i = imageBag.length - 1; i > 0; i--) {
+
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [imageBag[i], imageBag[j]] =
+                [imageBag[j], imageBag[i]];
+        }
+
+        // Verhindern, dass dasselbe Bild
+        // direkt am Übergang erneut erscheint
+
+        if (
+            imageBag.length > 1 &&
+            imageBag[imageBag.length - 1] === lastImage
+        ) {
+
+            [imageBag[0], imageBag[imageBag.length - 1]] =
+                [imageBag[imageBag.length - 1], imageBag[0]];
+        }
+    }
+
+    const nextImage = imageBag.pop();
+
+    lastImage = nextImage;
+
+    return nextImage;
+}
+
+
+// ==========================================
+// ÜBERGÄNGE ZENTRAL STEUERN
+// ==========================================
+
+// Alle Ein- und Ausblendungen laufen
+// nacheinander über diese Warteschlange.
+
+let transitionQueue = Promise.resolve();
+
+
+function runTransition(callback) {
+
+    const transition = transitionQueue.then(callback);
+
+    transitionQueue = transition.catch(error => {
+        console.error("Fehler beim Bildübergang:", error);
+    });
+
+    return transition;
+}
+
+
+// ==========================================
+// ZUFÄLLIGE POSITION UND DREHUNG
+// ==========================================
+
+function positionImage(image) {
+
+    const rect = image.getBoundingClientRect();
+
+    const rotation = randomBetween(
+        -CONFIG.maxRotation,
+        CONFIG.maxRotation
+    );
+
+    const radians = Math.abs(rotation) * Math.PI / 180;
+
+    // Größe des gedrehten Bildes berücksichtigen
+
+    const rotatedWidth =
+        rect.width * Math.cos(radians) +
+        rect.height * Math.sin(radians);
+
+    const rotatedHeight =
+        rect.width * Math.sin(radians) +
+        rect.height * Math.cos(radians);
+
+    const halfWidth = rotatedWidth / 2;
+    const halfHeight = rotatedHeight / 2;
+
+    const minX = CONFIG.screenMargin + halfWidth;
+    const maxX = window.innerWidth - CONFIG.screenMargin - halfWidth;
+
+    const minY = CONFIG.screenMargin + halfHeight;
+    const maxY = window.innerHeight - CONFIG.screenMargin - halfHeight;
+
+    // Countdown-Bereich ermitteln
+
+    const timerRect =
+        countdownContainer.getBoundingClientRect();
+
+    const hasVisibleTimer =
+        timerRect.width > 0 && timerRect.height > 0;
+
+    // Sicherheitsbereich um den Countdown erweitern
+
+    const safeRect = {
+        left: timerRect.left - CONFIG.countdownMargin,
+        right: timerRect.right + CONFIG.countdownMargin,
+        top: timerRect.top - CONFIG.countdownMargin,
+        bottom: timerRect.bottom + CONFIG.countdownMargin
+    };
+
+    let selectedX = window.innerWidth / 2;
+    let selectedY = window.innerHeight / 2;
+
+    // Bis zu 150 Positionen ausprobieren
+
+    for (let i = 0; i < 150; i++) {
+
+        const x = randomBetween(
+            Math.min(minX, maxX),
+            Math.max(minX, maxX)
+        );
+
+        const y = randomBetween(
+            Math.min(minY, maxY),
+            Math.max(minY, maxY)
+        );
+
+        const imageBounds = {
+            left: x - halfWidth,
+            right: x + halfWidth,
+            top: y - halfHeight,
+            bottom: y + halfHeight
+        };
+
+        const overlapsTimer =
+            hasVisibleTimer &&
+            imageBounds.left < safeRect.right &&
+            imageBounds.right > safeRect.left &&
+            imageBounds.top < safeRect.bottom &&
+            imageBounds.bottom > safeRect.top;
+
+        selectedX = x;
+        selectedY = y;
+
+        if (!overlapsTimer) {
+            break;
+        }
+    }
+
+    image.style.left = `${selectedX}px`;
+    image.style.top = `${selectedY}px`;
+
+    image.style.transform =
+        `translate(-50%, -50%) rotate(${rotation}deg)`;
+}
+
+
+// ==========================================
+// EINZELNES BILD ANZEIGEN
+// ==========================================
+
+let activeImages = 0;
+
+
+async function displayBackgroundImage(src) {
+
+    const image = new Image();
+
+    image.className = "background-image";
+
+    image.alt = "";
+
+    image.src = src;
+
+    try {
+
+        // Bild vollständig laden, bevor es erscheint
+
+        await image.decode();
+
+
+        // --------------------------------------
+        // EINBLENDEN
+        // --------------------------------------
+
+        await runTransition(async () => {
+
+            backgroundImages.appendChild(image);
+
+            positionImage(image);
+            
+            image.style.setProperty(
+                "--fade-duration",
+                `${CONFIG.fadeInMs}ms`
+            );
+
+            image.classList.add("visible");
+
+            await sleep(CONFIG.fadeInMs);
+
+        });
+
+
+        // --------------------------------------
+        // SICHTBAR BLEIBEN
+        // --------------------------------------
+
+        await sleep(CONFIG.visibleMs);
+
+
+        // --------------------------------------
+        // AUSBLENDEN
+        // --------------------------------------
+
+        await runTransition(async () => {
+            image.style.setProperty(
+                "--fade-duration",
+                `${CONFIG.fadeOutMs}ms`
+            );
+
+            image.classList.remove("visible");
+
+            await sleep(CONFIG.fadeOutMs);
+
+        });
+
+    }
+    finally {
+
+        // Bild vollständig entfernen
+
+        image.remove();
+
+        activeImages--;
+
+    }
+}
+
+
+// ==========================================
+// BILDSEQUENZ STARTEN
+// ==========================================
+
+async function startBackgroundImages() {
+
+    // Ohne zusätzliche Bilder nichts starten
+
+    if (CONFIG.images.length === 0) {
+        return;
+    }
+
+    while (true) {
+
+        // Warten, bis wieder ein Platz frei ist
+
+        while (activeImages >= CONFIG.maxImages) {
+
+            await sleep(100);
+
+        }
+
+        // Nächstes Bild aus der zufälligen Liste
+
+        const nextImage = getNextImage();
+
+        activeImages++;
+
+        // Bild unabhängig im Hintergrund abspielen
+
+        displayBackgroundImage(nextImage).catch(error => {
+
+            console.error("Bild konnte nicht angezeigt werden:", error);
+
+        });
+
+        // Abstand bis zum nächsten Bild
+
+        await sleep(CONFIG.spawnIntervalMs);
+
+    }
+}
+
 
 // ==========================================
 // ÜBERRASCHUNGSBILD
 // ==========================================
 
-const surpriseImage =
-    document.getElementById("surprise-image");
-
-
-// Bild direkt an den Body hängen
+// Bild an den Body hängen
 
 document.body.appendChild(surpriseImage);
 
+// Animationsdauer aus den Einstellungen übernehmen
 
-// Zufällige Zeit zwischen 5 und 10 Sekunden
+surpriseImage.style.setProperty(
+    "--surprise-duration",
+    `${CONFIG.surpriseDurationMs}ms`
+);
 
-const randomDelay =
-    Math.floor(Math.random() * 6) + 5;
 
-
-// Nach der zufälligen Zeit starten
+// Nach genau 4 Sekunden starten
 
 setTimeout(() => {
-
-    // Animation zurücksetzen
 
     surpriseImage.classList.remove("show");
 
     void surpriseImage.offsetWidth;
 
-
-    // Bild anzeigen
-
     surpriseImage.style.display = "block";
-
-
-    // Animation starten
 
     surpriseImage.classList.add("show");
 
 
-    // Nach 1 Sekunde wieder verschwinden
+    // Nach vollständiger Animation ausblenden
 
     setTimeout(() => {
 
@@ -203,6 +504,20 @@ setTimeout(() => {
 
         surpriseImage.classList.remove("show");
 
-    }, 1000);
 
-}, randomDelay * 1000);
+        // Erst jetzt zusätzliche Bilder starten
+
+        startBackgroundImages();
+
+    }, CONFIG.surpriseDurationMs);
+
+}, CONFIG.surpriseDelayMs);
+
+
+// ==========================================
+// COUNTDOWN STARTEN
+// ==========================================
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
