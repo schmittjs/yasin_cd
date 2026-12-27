@@ -12,10 +12,7 @@ const CONFIG = {
     // Hier alle zusätzlichen Bilder eintragen
     // Das Überraschungsbild NICHT hier eintragen!
     images: [
-        "images/bild1.png",
-        "images/bild2.png",
-        "images/bild3.png",
-        "images/bild4.png"
+        "images/yasin1.JPEG"
     ],
 
     // Anzeigedauer
