@@ -96,9 +96,7 @@ h1 {
 /* Einzelne Bilder */
 
 .background-image {
-    position: absolute;
-
-    display: block;
+    position: fixed;
 
     width: min(var(--max-image-width, 180px), 32vw, 32vh);
     max-width: var(--max-image-width, 180px);

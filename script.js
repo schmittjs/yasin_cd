@@ -330,6 +330,8 @@ function positionImage(image) {
         }
     }
 
+    image.style.position = "fixed";
+
     image.style.left = `${selectedX}px`;
     image.style.top = `${selectedY}px`;
 
