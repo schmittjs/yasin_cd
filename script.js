@@ -57,7 +57,10 @@ const CONFIG = {
     screenMargin: 20,
 
     // Sicherheitsabstand zum Countdown
-    countdownMargin: 20
+    countdownMargin: 20,
+
+    // Mindestabstand zwischen den Bildern
+    imageSpacing: 60,
 };
 
 // ==========================================
@@ -353,6 +356,8 @@ function positionImage(image) {
             bottom: y + halfHeight
         };
 
+        // Prüfen, ob das Bild den Countdown überlappt
+
         const overlapsTimer =
             hasVisibleTimer &&
             imageBounds.left < safeRect.right &&
@@ -360,10 +365,33 @@ function positionImage(image) {
             imageBounds.top < safeRect.bottom &&
             imageBounds.bottom > safeRect.top;
 
+
+        // Prüfen, ob andere Bilder zu nahe sind
+
+        const overlapsOtherImage = [
+            ...backgroundImages.querySelectorAll(".background-image")
+        ].some(otherImage => {
+
+            if (otherImage === image) {
+                return false;
+            }
+
+            const otherRect = otherImage.getBoundingClientRect();
+
+            const spacing = CONFIG.imageSpacing;
+
+            return (
+                imageBounds.left < otherRect.right + spacing &&
+                imageBounds.right > otherRect.left - spacing &&
+                imageBounds.top < otherRect.bottom + spacing &&
+                imageBounds.bottom > otherRect.top - spacing
+            );
+        });
+
         selectedX = x;
         selectedY = y;
 
-        if (!overlapsTimer) {
+        if (!overlapsTimer && !overlapsOtherImage) {
             break;
         }
     }
