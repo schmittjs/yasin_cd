@@ -13,7 +13,7 @@ const CONFIG = {
     // Das Überraschungsbild NICHT hier eintragen!
     images: [
         "images/yasin1.JPEG",
-        "images/yasin2.jpeg",
+        "images/yasin2.JPEG",
         "images/yasin3.jpeg",
         "images/yasin4.jpeg",
         "images/yasin5.jpeg",
