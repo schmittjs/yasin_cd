@@ -45,7 +45,7 @@ const CONFIG = {
     spawnIntervalMs: 500,
 
     // Maximale Anzahl gleichzeitig aktiver Bilder
-    maxImages: 20,
+    maxImages: 12,
 
     // Maximale Drehung in Grad
     maxRotation: 35,
