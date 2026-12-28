@@ -13,7 +13,7 @@ const CONFIG = {
     // Das Überraschungsbild NICHT hier eintragen!
     images: [
         "images/yasin1.JPEG",
-        "images/yasin2.JPEG",
+        "images/yasin2.jpeg",
         "images/yasin3.jpeg",
         "images/yasin4.jpeg",
         "images/yasin5.jpeg",
@@ -45,13 +45,13 @@ const CONFIG = {
     spawnIntervalMs: 1500,
 
     // Maximale Anzahl gleichzeitig aktiver Bilder
-    maxImages: 4,
+    maxImages: 10,
 
     // Maximale Drehung in Grad
     maxRotation: 35,
 
     // Maximale Bildgröße
-    maxImageWidth: 180,
+    maxImageWidth: 240,
 
     // Mindestabstand zum Bildschirmrand
     screenMargin: 20,
