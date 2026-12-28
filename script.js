@@ -12,8 +12,29 @@ const CONFIG = {
     // Hier alle zusätzlichen Bilder eintragen
     // Das Überraschungsbild NICHT hier eintragen!
     images: [
-        "images/yasin1.JPEG"
+        "images/yasin1.JPEG",
+        "images/yasin2.JPEG",
+        "images/yasin3.JPEG",
+        "images/yasin4.JPEG",
+        "images/yasin5.JPEG",
+        "images/yasin6.JPEG",
+        "images/yasin7.JPEG",
+        "images/yasin8.JPEG",
+        "images/yasin9.JPEG",
+        "images/yasin10.JPEG",
+        "images/yasin11.JPEG",
+        "images/yasin13.JPEG",
+        "images/yasin14.JPEG",
+        "images/yasin12.JPEG",
+        "images/yasin15.JPEG",
+        "images/yasin16.JPEG",
+        "images/yasin17.JPEG",
+        "images/yasin18.JPEG",
+        "images/yasin19.JPEG",
+        "images/yasin20.JPEG"
     ],
+
+    letztesBild: "images/yasin ganz alt.JPEG",
 
     // Anzeigedauer
     fadeInMs: 1000,
