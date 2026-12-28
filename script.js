@@ -534,7 +534,7 @@ setTimeout(() => {
 
     // Sound abspielen
     const surpriseSound =
-        document.getElementById("surprise-sound");
+        document.getElementById("final-countdown");
 
     surpriseSound.currentTime = 0;
     surpriseSound.play().catch(error => {
