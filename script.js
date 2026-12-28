@@ -38,11 +38,11 @@ const CONFIG = {
 
     // Anzeigedauer
     fadeInMs: 1000,
-    visibleMs: 3000,
+    visibleMs: 8000,
     fadeOutMs: 1000,
 
     // Abstand zwischen neuen Bildern
-    spawnIntervalMs: 1500,
+    spawnIntervalMs: 1000,
 
     // Maximale Anzahl gleichzeitig aktiver Bilder
     maxImages: 10,
