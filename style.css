@@ -177,6 +177,28 @@ h1 {
         rotate(0deg);
 }
 
+#my-button {
+    margin-bottom: 30px;
+    padding: 12px 25px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    background-color: black;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+#my-button:hover {
+    background-color: #444;
+}
+
 
 /* ==========================================
    Animation

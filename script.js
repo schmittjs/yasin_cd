@@ -51,7 +51,7 @@ const CONFIG = {
     maxRotation: 35,
 
     // Maximale Bildgröße
-    maxImageWidth: 240,
+    maxImageWidth: 180,
 
     // Mindestabstand zum Bildschirmrand
     screenMargin: 20,
@@ -59,6 +59,23 @@ const CONFIG = {
     // Sicherheitsabstand zum Countdown
     countdownMargin: 20
 };
+
+// ==========================================
+// BUTTON: SOUND ABSPIELEN
+// ==========================================
+
+const myButton = document.getElementById("my-button");
+const surpriseSound = document.getElementById("final-countdown");
+
+myButton.addEventListener("click", () => {
+
+    surpriseSound.currentTime = 0;
+
+    surpriseSound.play().catch(error => {
+        console.error("Sound konnte nicht abgespielt werden:", error);
+    });
+
+});
 
 
 // ==========================================
