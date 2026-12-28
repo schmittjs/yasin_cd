@@ -93,7 +93,13 @@ h1 {
 
 /* Einzelne Bilder */
 
+/* Einzelne Bilder */
+
 .background-image {
+    position: absolute;
+
+    display: block;
+
     width: min(var(--max-image-width, 180px), 32vw, 32vh);
     max-width: var(--max-image-width, 180px);
     max-height: 32vh;
