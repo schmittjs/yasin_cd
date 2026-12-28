@@ -532,15 +532,6 @@ setTimeout(() => {
 
     surpriseImage.classList.remove("show");
 
-    // Sound abspielen
-    const surpriseSound =
-        document.getElementById("final-countdown");
-
-    surpriseSound.currentTime = 0;
-    surpriseSound.play().catch(error => {
-        console.log("Sound konnte nicht abgespielt werden:", error);
-    });
-
     void surpriseImage.offsetWidth;
 
     surpriseImage.style.display = "block";
