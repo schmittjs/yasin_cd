@@ -366,32 +366,10 @@ function positionImage(image) {
             imageBounds.bottom > safeRect.top;
 
 
-        // Prüfen, ob andere Bilder zu nahe sind
-
-        const overlapsOtherImage = [
-            ...backgroundImages.querySelectorAll(".background-image")
-        ].some(otherImage => {
-
-            if (otherImage === image) {
-                return false;
-            }
-
-            const otherRect = otherImage.getBoundingClientRect();
-
-            const spacing = CONFIG.imageSpacing;
-
-            return (
-                imageBounds.left < otherRect.right + spacing &&
-                imageBounds.right > otherRect.left - spacing &&
-                imageBounds.top < otherRect.bottom + spacing &&
-                imageBounds.bottom > otherRect.top - spacing
-            );
-        });
-
         selectedX = x;
         selectedY = y;
 
-        if (!overlapsTimer && !overlapsOtherImage) {
+        if (!overlapsTimer) {
             break;
         }
     }
