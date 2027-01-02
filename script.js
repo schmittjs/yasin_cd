@@ -64,18 +64,45 @@ const CONFIG = {
 };
 
 // ==========================================
-// BUTTON: SOUND ABSPIELEN
+// BUTTON UND SOUND
 // ==========================================
 
-const myButton = document.getElementById("my-button");
+const myButtons = document.querySelectorAll(".sound-button");
+
 const surpriseSound = document.getElementById("final-countdown");
+const finalSound = document.getElementById("final-sound");
 
-myButton.addEventListener("click", () => {
+const finalPrank = document.getElementById("final-prank");
 
-    surpriseSound.currentTime = 0;
+let countdownFinished = false;
 
-    surpriseSound.play().catch(error => {
-        console.error("Sound konnte nicht abgespielt werden:", error);
+myButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        if (countdownFinished) {
+
+            // Finales Bild anzeigen
+            finalPrank.style.display = "flex";
+
+            // Finalen Sound abspielen
+            finalSound.currentTime = 0;
+
+            finalSound.play().catch(error => {
+                console.error("Finaler Sound:", error);
+            });
+
+        } else {
+
+            // Bisherigen Sound abspielen
+            surpriseSound.currentTime = 0;
+
+            surpriseSound.play().catch(error => {
+                console.error("Countdown-Sound:", error);
+            });
+
+        }
+
     });
 
 });
@@ -131,6 +158,23 @@ backgroundImages.style.setProperty(
 );
 
 // ==========================================
+// HINTERGRUNDBILDER STOPPEN
+// ==========================================
+
+let backgroundImagesStopped = false;
+
+function stopBackgroundImages() {
+
+    if (backgroundImagesStopped) return;
+
+    backgroundImagesStopped = true;
+
+    // Alle aktuell sichtbaren Bilder entfernen
+    backgroundImages.replaceChildren();
+
+}
+
+// ==========================================
 // COUNTDOWN AKTUALISIEREN
 // ==========================================
 
@@ -149,8 +193,16 @@ function updateCountdown() {
 
     if (now >= endDate) {
 
+        countdownFinished = true;
+
+        // Hintergrundbilder stoppen
+        stopBackgroundImages();
+
+        // Countdown ausblenden
         beforeStart.style.display = "none";
         countdownContainer.style.display = "none";
+
+        // Finalen Button anzeigen
         afterEnd.style.display = "block";
 
         return;
@@ -406,7 +458,7 @@ async function displayBackgroundImage(src) {
         // Bild vollständig laden, bevor es erscheint
 
         await image.decode();
-
+        if (backgroundImagesStopped) return;
 
         // --------------------------------------
         // EINBLENDEN
@@ -414,7 +466,9 @@ async function displayBackgroundImage(src) {
 
         await runTransition(async () => {
 
-            backgroundImages.appendChild(image);
+        if (backgroundImagesStopped) return;
+
+        backgroundImages.appendChild(image);
 
             positionImage(image);
             
@@ -436,12 +490,17 @@ async function displayBackgroundImage(src) {
 
         await sleep(CONFIG.visibleMs);
 
+        if (backgroundImagesStopped) return;
+
 
         // --------------------------------------
         // AUSBLENDEN
         // --------------------------------------
 
         await runTransition(async () => {
+
+            if (backgroundImagesStopped) return;
+
             image.style.setProperty(
                 "--fade-duration",
                 `${CONFIG.fadeOutMs}ms`
@@ -472,37 +531,38 @@ async function displayBackgroundImage(src) {
 
 async function startBackgroundImages() {
 
-    // Ohne zusätzliche Bilder nichts starten
+    // Nach Countdown-Ende keine Bilder mehr starten
+    if (backgroundImagesStopped) return;
 
     if (CONFIG.images.length === 0) {
         return;
     }
 
-    while (true) {
+    while (!backgroundImagesStopped) {
 
         // Warten, bis wieder ein Platz frei ist
-
-        while (activeImages >= CONFIG.maxImages) {
-
+        while (
+            activeImages >= CONFIG.maxImages &&
+            !backgroundImagesStopped
+        ) {
             await sleep(100);
-
         }
 
-        // Nächstes Bild aus der zufälligen Liste
+        // Prüfen, ob die Bildsequenz beendet wurde
+        if (backgroundImagesStopped) break;
 
         const nextImage = getNextImage();
 
         activeImages++;
 
-        // Bild unabhängig im Hintergrund abspielen
-
         displayBackgroundImage(nextImage).catch(error => {
 
-            console.error("Bild konnte nicht angezeigt werden:", error);
+            console.error(
+                "Bild konnte nicht angezeigt werden:",
+                error
+            );
 
         });
-
-        // Abstand bis zum nächsten Bild
 
         await sleep(CONFIG.spawnIntervalMs);
 
